@@ -8,15 +8,23 @@ module KamalOverride::Configuration
       end
     end
 
+    def container_tls_cert
+    end
+
+    def container_tls_key
+    end
+
+    def custom_ssl_certificate?
+      ssl = proxy_config['ssl']
+      return false unless ssl.is_a?(Hash)
+      ssl['certificate_pem_path'].present? && ssl['private_key_pem_path'].present?
+    end
+
     def deploy_options
       super.merge!(
         'tls-certificate-path': proxy_config['ssl_certificate_path'].presence,
         'tls-private-key-path': proxy_config['ssl_private_key_path'].presence
       ).compact
-    end
-
-    def custom_ssl_certificate?
-      proxy_config['ssl_certificate_path'].present?
     end
 
   end
