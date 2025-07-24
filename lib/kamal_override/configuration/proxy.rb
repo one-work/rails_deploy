@@ -20,12 +20,6 @@ module KamalOverride::Configuration
       ssl['private_key_path']
     end
 
-    def custom_ssl_certificate?
-      ssl = proxy_config['ssl']
-      return false unless ssl.is_a?(Hash)
-      ssl['certificate_path'].present? && ssl['private_key_path'].present?
-    end
-
   end
 end
 
