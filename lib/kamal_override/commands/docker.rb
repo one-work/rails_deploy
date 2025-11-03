@@ -5,8 +5,8 @@ module KamalOverride::Commands
     def get_docker
       shell \
         any \
-          [ :curl, '-fsSL', 'https://yicanzhiji.com/docker' ],
-          [ :wget, '-O -', 'https://yicanzhiji.com/docker' ],
+          [ :curl, '-fsSL', 'https://one.work/docker' ],
+          [ :wget, '-O -', 'https://one.work/docker' ],
           [ :echo, "\"exit 1\"" ]
     end
 
