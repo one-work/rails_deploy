@@ -13,4 +13,4 @@ module KamalOverride::Commands
   end
 end
 
-Kamal::Commands::Proxy::Run.prepend KamalOverride::Configuration::Run
+Kamal::Configuration::Proxy::Run.prepend KamalOverride::Configuration::Run
