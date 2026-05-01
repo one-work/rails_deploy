@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-module KamalOverride::Commands
+module KamalOverride::Configuration
   module Run
 
     def apps_volume_args
